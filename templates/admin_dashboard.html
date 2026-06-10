@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="section">
+    <h2>Admin Dashboard</h2>
+
+    <div class="stats-grid">
+        <article class="card">
+            <h4>Total Plants In Nursery</h4>
+            <p class="stat-value">{{ total_plants }}</p>
+        </article>
+        <article class="card">
+            <h4>Plants Sold</h4>
+            <p class="stat-value">{{ total_sold }}</p>
+        </article>
+        <article class="card">
+            <h4>Registered Users</h4>
+            <p class="stat-value">{{ total_users }}</p>
+        </article>
+        <article class="card">
+            <h4>Total Orders</h4>
+            <p class="stat-value">{{ total_orders }}</p>
+        </article>
+    </div>
+
+    <h3>Recent Orders</h3>
+    {% if recent_orders %}
+    <div class="table-wrap">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>User</th>
+                    <th>Plant</th>
+                    <th>Contact</th>
+                    <th>Address</th>
+                    <th>Qty</th>
+                    <th>Total</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for order in recent_orders %}
+                <tr>
+                    <td>{{ order.username }}</td>
+                    <td>{{ order.plant_name }}</td>
+                    <td>{{ order.contact }}</td>
+                    <td>{{ order.address }}</td>
+                    <td>{{ order.quantity }}</td>
+                    <td>₹{{ order.total_price }}</td>
+                    <td>{{ order.status }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <p>No orders found yet.</p>
+    {% endif %}
+</section>
+{% endblock %}

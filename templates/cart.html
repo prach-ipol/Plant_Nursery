@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="section">
+    <h2>Add To Cart / Confirm Order</h2>
+    <div class="card order-summary">
+        <img src="{{ plant.image_url }}" alt="{{ plant.name }}" class="plant-img" />
+        <h3>{{ plant.name }}</h3>
+        <p>{{ plant.desc }}</p>
+        <p><strong>Price:</strong> ₹{{ plant.price }}</p>
+        <p><strong>User:</strong> {{ user.name }} ({{ user.username }})</p>
+        <p><strong>Contact:</strong> {{ user.contact }}</p>
+    </div>
+
+    <form method="post" class="form-card">
+        <label>Quantity</label>
+        <input type="number" name="quantity" value="1" min="1" required />
+
+        <label>Delivery Address</label>
+        <textarea name="address" rows="4" required></textarea>
+
+        <button type="submit" class="btn">Order Confirm</button>
+    </form>
+</section>
+{% endblock %}

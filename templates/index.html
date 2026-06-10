@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Green Haven Nursery</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+    <header class="hero">
+        <nav class="navbar container">
+            <h1 class="logo">Green Haven Nursery</h1>
+            <ul class="nav-links">
+                <li><a href="#plants">Plants</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+                {% if session.get("username") %}
+                <li><a href="{{ url_for('orders') }}">My Orders</a></li>
+                <li><a href="{{ url_for('logout') }}">Logout</a></li>
+                {% else %}
+                <li><a href="{{ url_for('login') }}">Login</a></li>
+                <li><a href="{{ url_for('register') }}">Register</a></li>
+                {% endif %}
+            </ul>
+        </nav>
+
+        <div class="hero-content container">
+            <h2>Bring Nature Home</h2>
+            <p>Fresh, healthy, and beautiful plants to brighten your home and garden.</p>
+            {% if session.get("username") %}
+            <p>Welcome, <strong>{{ session.get("username") }}</strong></p>
+            {% endif %}
+            <a href="#plants" class="btn">Shop Collection</a>
+        </div>
+    </header>
+
+    <main>
+        {% with messages = get_flashed_messages() %}
+        {% if messages %}
+        <section class="container flash-wrap">
+            {% for message in messages %}
+            <p class="flash-msg">{{ message }}</p>
+            {% endfor %}
+        </section>
+        {% endif %}
+        {% endwith %}
+
+        <section id="plants" class="section container">
+            <h3>Featured Plants</h3>
+            <div class="plant-scroller" aria-label="Featured Indian fruit plants">
+                {% for plant in featured_plants %}
+                <article class="card plant-card">
+                    <img src="{{ plant.image_url }}" alt="{{ plant.name }}" class="plant-img" onerror="this.onerror=null; this.src='{{ url_for('plant_image', plant_id=plant.id) }}';" />
+                    <h4>{{ plant.name }}</h4>
+                    <p>{{ plant.desc }}</p>
+                    <span class="price">₹{{ plant.price }}</span>
+                    <a class="btn mini-btn" href="{{ url_for('cart', plant_id=plant.id) }}">Add to Cart</a>
+                </article>
+                {% endfor %}
+            </div>
+        </section>
+
+        <section id="about" class="section alt-bg">
+            <div class="container">
+                <h3>Why Choose Us</h3>
+                <p>
+                    At Green Haven Nursery, we grow and source plants with care. We provide
+                    expert guidance so every plant lover, beginner or pro, can create a
+                    thriving green space.
+                </p>
+            </div>
+        </section>
+
+        <section id="contact" class="section container">
+            <h3>Visit or Contact</h3>
+            <p>Email: adityapol1410@gmail.com</p>
+            <p>Phone: +91 88550 19369</p>
+            <p>Address: Satara</p>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-plants">
+            <h4>More Indian Fruit Plants (INR)</h4>
+            <div class="plant-scroller footer-scroller" aria-label="More Indian fruit plants (INR)">
+                {% for plant in more_plants %}
+                <article class="card plant-card">
+                    <img src="{{ plant.image_url }}" alt="{{ plant.name }}" class="plant-img" onerror="this.onerror=null; this.src='{{ url_for('plant_image', plant_id=plant.id) }}';" />
+                    <h4>{{ plant.name }}</h4>
+                    <p>{{ plant.desc }}</p>
+                    <span class="price">₹{{ plant.price }}</span>
+                    <a class="btn mini-btn" href="{{ url_for('cart', plant_id=plant.id) }}">Add to Cart</a>
+                </article>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="footer-contact">
+            <p>Email: adityapol1410@gmail.com</p>
+            <p>Phone: +91 88550 19369</p>
+            <p>Address: Satara</p>
+            <p><a class="btn mini-btn admin-btn" href="{{ url_for('admin_login') }}">Admin Login</a></p>
+        </div>
+
+        <p class="copyright">&copy; 2026 Green Haven Nursery. All rights reserved.</p>
+    </footer>
+</body>
+</html>
